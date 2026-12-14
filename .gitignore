@@ -1,0 +1,38 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Configuración local de Android Studio
+.idea/
+
+# Archivos de compilación
+**/build/
+*.apk
+*.aab
+
+# Dependencias de Node.js
+node_modules/
+
+# Credenciales y archivos sensibles
+.env
+.env.*
+serviceAccountKey.json
+*firebase-adminsdk*.json
+application_default_credentials.json
+*.jks
+*.keystore
+keystore.properties
+
+# Registros temporales
+*.log
