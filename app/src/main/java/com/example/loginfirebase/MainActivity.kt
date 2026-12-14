@@ -13,6 +13,8 @@ import kotlin.properties.Delegates
 import com.google.firebase.auth.FirebaseAuthMultiFactorException
 import android.util.Log
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuthException
+import com.google.firebase.FirebaseTooManyRequestsException
 
 class MainActivity : AppCompatActivity() {
     private val TAG = "LoginActivity"
@@ -73,6 +75,10 @@ class MainActivity : AppCompatActivity() {
                             "Tipo de excepción: ${exception?.javaClass?.simpleName}"
                         )
 
+                        if (exception is FirebaseAuthException) {
+                            Log.e(TAG, "Código de error: ${exception.errorCode}")
+                        }
+
                         if (exception is FirebaseAuthMultiFactorException) {
 
                             Log.d(TAG, "Firebase solicita segundo factor")
@@ -82,6 +88,14 @@ class MainActivity : AppCompatActivity() {
                             Log.d(TAG, "Abriendo TwoFactorActivity")
 
                             goTwoFactor()
+
+                        } else if (exception is FirebaseTooManyRequestsException) {
+
+                            Toast.makeText(
+                                this,
+                                "Demasiados intentos de inicio de sesión. Inténtalo más tarde.",
+                                Toast.LENGTH_LONG
+                            ).show()
 
                         } else if (exception is FirebaseNetworkException) {
 
